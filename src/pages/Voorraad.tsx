@@ -185,20 +185,21 @@ export default function Voorraad() {
                 />
               ) : (
                 <li key={item.id} className={`flex items-center gap-2 py-2 ${item.hoeveelheid === 0 ? 'opacity-50' : ''}`}>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-[15px] sm:text-sm text-olive-700 leading-snug">
+                  <button type="button" onClick={() => setBewerkId(item.id)} lang="nl"
+                    className="flex-1 min-w-0 text-left py-1 hyphens-auto [overflow-wrap:anywhere]" title="Bewerken">
+                    <span className="block text-[15px] sm:text-sm text-olive-700 leading-snug">
                       {item.naam}
                       {item.hoeveelheid === 0 && <span className="ml-1.5 text-xs font-semibold text-terracotta-600">op</span>}
-                    </p>
-                    {item.notitie && <p className="text-xs text-olive-700/55 truncate">{item.notitie}</p>}
-                  </div>
+                    </span>
+                    {item.notitie && <span className="block text-xs text-olive-700/55 truncate">{item.notitie}</span>}
+                  </button>
                   {item.hoeveelheid !== null ? (
                     <div className="flex items-center gap-1 flex-shrink-0">
                       <button onClick={() => pasAan(item, -1)} disabled={item.hoeveelheid <= 0} aria-label={`Minder ${item.naam}`}
                         className="w-8 h-8 rounded-full bg-cream border border-olive-700/12 flex items-center justify-center text-olive-700 disabled:opacity-30">
                         <Minus size={14} aria-hidden="true" />
                       </button>
-                      <span className="min-w-[4.5rem] text-center text-sm font-medium text-olive-700 tabular-nums">{formatVoorraad(item)}</span>
+                      <span className="min-w-[3.75rem] text-center text-sm font-medium text-olive-700 tabular-nums leading-tight">{formatVoorraad(item)}</span>
                       <button onClick={() => pasAan(item, 1)} aria-label={`Meer ${item.naam}`}
                         className="w-8 h-8 rounded-full bg-cream border border-olive-700/12 flex items-center justify-center text-olive-700">
                         <Plus size={14} aria-hidden="true" />
@@ -208,7 +209,7 @@ export default function Voorraad() {
                     <span className="text-xs text-olive-700/45 flex-shrink-0">aanwezig</span>
                   )}
                   <button onClick={() => setBewerkId(item.id)} aria-label={`Bewerk ${item.naam}`}
-                    className="w-8 h-8 rounded-full flex items-center justify-center text-olive-700/45 hover:text-olive-700 flex-shrink-0">
+                    className="hidden sm:flex w-8 h-8 rounded-full items-center justify-center text-olive-700/45 hover:text-olive-700 flex-shrink-0">
                     <Pencil size={14} aria-hidden="true" />
                   </button>
                   <button onClick={() => setTeVerwijderen(item)} aria-label={`Verwijder ${item.naam}`}
