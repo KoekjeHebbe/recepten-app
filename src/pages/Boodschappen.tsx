@@ -27,6 +27,7 @@ import type { Eenheid } from '../lib/eenheden'
 import PageHeader from '../components/PageHeader'
 import ColruytBladwijzer from '../components/ColruytBladwijzer'
 import { useAuth } from '../store/auth'
+import { useVoorraad, zoekInVoorraad, formatVoorraad } from '../store/voorraad'
 import { api } from '../api/client'
 
 interface GegroepeerdeIngredient {
@@ -158,10 +159,12 @@ function laadAfgevinkt(): Set<string> {
 interface VinkProps {
   afgevinkt: Set<string>
   wissel: (naam: string) => void
+  thuis: (naam: string) => string   // "1 blik in de kast" of ''
 }
 
-function ItemRij({ item, afgevinkt, wissel, gedempt }: VinkProps & { item: GegroepeerdeIngredient; gedempt?: boolean }) {
+function ItemRij({ item, afgevinkt, wissel, thuis, gedempt }: VinkProps & { item: GegroepeerdeIngredient; gedempt?: boolean }) {
   const aan = afgevinkt.has(item.naam.toLowerCase())
+  const inHuis = thuis(item.naam)
   return (
     <li>
       <button
@@ -180,6 +183,9 @@ function ItemRij({ item, afgevinkt, wissel, gedempt }: VinkProps & { item: Gegro
             </span>
           )}
           {item.naam}
+          {inHuis && (
+            <span className="block text-xs font-medium text-olive-600 no-underline">Thuis: {inHuis}</span>
+          )}
         </span>
       </button>
     </li>
@@ -187,7 +193,7 @@ function ItemRij({ item, afgevinkt, wissel, gedempt }: VinkProps & { item: Gegro
 }
 
 // Sorteerbare categorie-rij
-function SortabeleCategorie({ groep, afgevinkt, wissel }: { groep: CategoriGroep } & VinkProps) {
+function SortabeleCategorie({ groep, afgevinkt, wissel, thuis }: { groep: CategoriGroep } & VinkProps) {
   const [open, setOpen] = useState(true)
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id: groep.id })
 
@@ -229,7 +235,7 @@ function SortabeleCategorie({ groep, afgevinkt, wissel }: { groep: CategoriGroep
       {open && (
         <ul className="pl-5">
           {groep.items.map(item => (
-            <ItemRij key={item.naam} item={item} afgevinkt={afgevinkt} wissel={wissel} />
+            <ItemRij key={item.naam} item={item} afgevinkt={afgevinkt} wissel={wissel} thuis={thuis} />
           ))}
         </ul>
       )}
@@ -269,6 +275,12 @@ export default function Boodschappen() {
 
   const items = useMemo(() => groepeerIngredienten(alleItems, alleRecepten), [alleItems, alleRecepten])
   const { isIngelogd } = useAuth()
+  const { items: thuisVoorraad } = useVoorraad()
+  function thuis(naam: string): string {
+    return zoekInVoorraad(naam, thuisVoorraad)
+      .map(v => `${formatVoorraad(v) || v.naam}${formatVoorraad(v) ? ` ${v.naam}` : ''} (${v.locatie === 'diepvries' ? 'diepvries' : 'kast'})`)
+      .join(', ')
+  }
 
   // Hou de lijst op de server actueel voor de Colruyt-bladwijzer (die draait op colruyt.be)
   const lijstVoorServer = useMemo(() => JSON.stringify(items.map(i => ({
@@ -409,7 +421,7 @@ export default function Boodschappen() {
         <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
           <SortableContext items={groepen.map(g => g.id)} strategy={verticalListSortingStrategy}>
             {groepen.map(groep => (
-              <SortabeleCategorie key={groep.id} groep={groep} afgevinkt={afgevinkt} wissel={wissel} />
+              <SortabeleCategorie key={groep.id} groep={groep} afgevinkt={afgevinkt} wissel={wissel} thuis={thuis} />
             ))}
           </SortableContext>
         </DndContext>
@@ -431,7 +443,7 @@ export default function Boodschappen() {
         <div className="rounded-3xl bg-cream border border-olive-700/6 p-5">
           <ul>
             {voorraad.map(item => (
-              <ItemRij key={item.naam} item={item} afgevinkt={afgevinkt} wissel={wissel} gedempt />
+              <ItemRij key={item.naam} item={item} afgevinkt={afgevinkt} wissel={wissel} thuis={thuis} gedempt />
             ))}
           </ul>
         </div>

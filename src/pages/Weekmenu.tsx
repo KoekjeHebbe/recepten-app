@@ -9,12 +9,15 @@ import { useRecepten } from '../store/aangepaste-recepten'
 import { verminderBeweging } from '../lib/motion'
 import PageHeader from '../components/PageHeader'
 import ReceptKiezer from '../components/ReceptKiezer'
+import VoorraadOverzicht from '../components/VoorraadOverzicht'
+import { useAuth } from '../store/auth'
 
 gsap.registerPlugin()
 
 export default function Weekmenu() {
   const { menu, addToDay, removeFromDay, setPorties, clearAll } = useWeekMenu()
   const { alleRecepten } = useRecepten()
+  const { isIngelogd } = useAuth()
   const containerRef = useRef<HTMLDivElement>(null)
   const [kiesDag, setKiesDag] = useState<Dag | null>(null)
   const totalItems = DAGEN.reduce((sum, dag) => sum + menu[dag].length, 0)
@@ -43,6 +46,8 @@ export default function Weekmenu() {
           <button onClick={clearAll} className="btn btn-ghost btn-sm">Alles wissen</button>
         ) : undefined}
       />
+
+      {isIngelogd && <VoorraadOverzicht />}
 
       {totalItems === 0 && (
         <div className="text-center py-10 text-olive-700/55">

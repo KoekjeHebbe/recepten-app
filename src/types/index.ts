@@ -52,3 +52,15 @@ export interface WeekmenuItem {
 export interface WeekMenu {
   [dag: string]: WeekmenuItem[]
 }
+
+export type VoorraadLocatie = 'kast' | 'diepvries'
+
+export interface VoorraadItem {
+  id: number
+  naam: string
+  hoeveelheid: number | null
+  eenheid: string        // stuk, blik, pot, pak, zak, fles, doos, portie, g, kg, ml, l
+  locatie: VoorraadLocatie
+  notitie: string
+  bijgewerkt_op?: string
+}

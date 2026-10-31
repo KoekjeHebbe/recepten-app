@@ -1,5 +1,5 @@
 import { NavLink, useNavigate } from 'react-router-dom'
-import { UtensilsCrossed, CalendarDays, ShoppingCart, SlidersHorizontal, Plus, LogIn, LogOut } from 'lucide-react'
+import { UtensilsCrossed, CalendarDays, ShoppingCart, SlidersHorizontal, Archive, LogIn, LogOut } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { useWeekMenu } from '../store/weekmenu'
 import { useAuth } from '../store/auth'
@@ -19,7 +19,7 @@ export default function Nav() {
     { to: '/weekmenu', label: 'Weekmenu', icon: CalendarDays, badge: totalItems },
     { to: '/boodschappen', label: 'Boodschappen', icon: ShoppingCart },
     ...(isIngelogd
-      ? [{ to: '/recept/nieuw', label: 'Recept', icon: Plus } as Bestemming,
+      ? [{ to: '/voorraad', label: 'Voorraad', icon: Archive } as Bestemming,
          { to: '/extras', label: 'Extras', icon: SlidersHorizontal } as Bestemming]
       : [{ to: '/login', label: 'Inloggen', icon: LogIn } as Bestemming]),
   ]
@@ -54,6 +54,11 @@ export default function Nav() {
           <NavLink to="/boodschappen" className={({ isActive }) => `text-sm font-medium px-3 py-1.5 rounded-full transition-all btn-magnetic flex-shrink-0 ${isActive ? 'bg-olive-700 text-cream' : 'text-olive-700 hover:bg-olive-700/8'}`}>
             Boodschappen
           </NavLink>
+          {isIngelogd && (
+            <NavLink to="/voorraad" className={({ isActive }) => `text-sm font-medium px-3 py-1.5 rounded-full transition-all btn-magnetic flex-shrink-0 ${isActive ? 'bg-olive-700 text-cream' : 'text-olive-700 hover:bg-olive-700/8'}`}>
+              Voorraad
+            </NavLink>
+          )}
           {isIngelogd && (
             <NavLink to="/extras" className={({ isActive }) => `text-sm font-medium px-3 py-1.5 rounded-full transition-all btn-magnetic flex-shrink-0 ${isActive ? 'bg-olive-700 text-cream' : 'text-olive-700 hover:bg-olive-700/8'}`}>
               Extras

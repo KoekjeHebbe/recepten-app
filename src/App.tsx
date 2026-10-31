@@ -15,6 +15,7 @@ import Weekmenu from './pages/Weekmenu'
 import Boodschappen from './pages/Boodschappen'
 import Login from './pages/Login'
 import Extras from './pages/Extras'
+import Voorraad from './pages/Voorraad'
 
 function Splash() {
   return (
@@ -73,6 +74,7 @@ function Shell() {
             <Route path="/recept/:id" element={<ReceptDetail />} />
             <Route path="/weekmenu" element={<Weekmenu />} />
             <Route path="/boodschappen" element={<Boodschappen />} />
+            <Route path="/voorraad" element={<RequireAuth><Voorraad /></RequireAuth>} />
             <Route path="/extras" element={<RequireAuth><Extras /></RequireAuth>} />
             <Route path="*" element={<NietGevonden />} />
           </Routes>
