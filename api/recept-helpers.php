@@ -36,7 +36,7 @@ if (!function_exists('geminiGenerateChain')) {
      * overbelast (HTTP 503); dan neemt flash het over. Geeft de body terug bij
      * HTTP 200, anders null.
      */
-    function geminiGenerateChain(string $payload, array $modellen = ['gemini-2.5-flash-lite', 'gemini-2.5-flash'], int $pogingenPerModel = 2): ?string {
+    function geminiGenerateChain(string $payload, array $modellen = ['gemini-3.5-flash-lite', 'gemini-3.5-flash'], int $pogingenPerModel = 2): ?string {
         foreach ($modellen as $model) {
             $apiUrl = "https://generativelanguage.googleapis.com/v1beta/models/$model:generateContent?key=" . GOOGLE_API_KEY;
             for ($i = 0; $i < $pogingenPerModel; $i++) {

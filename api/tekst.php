@@ -47,7 +47,7 @@ $payload = json_encode([
 
 // flash-lite ontspoort soms (herhaalt fragmenten): dan opnieuw, en de derde keer met flash.
 $parsed = null; $bereikt = false;
-foreach ([['gemini-2.5-flash-lite', 'gemini-2.5-flash'], ['gemini-2.5-flash-lite'], ['gemini-2.5-flash']] as $keten) {
+foreach ([['gemini-3.5-flash-lite', 'gemini-3.5-flash'], ['gemini-3.5-flash-lite'], ['gemini-3.5-flash']] as $keten) {
     $resp = geminiGenerateChain($payload, $keten);
     if (!$resp) continue;
     $bereikt = true;

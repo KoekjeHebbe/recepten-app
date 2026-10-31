@@ -34,7 +34,7 @@ function canoniseerEenheid(string $e): string {
 // Modelketen: flash-lite is goedkoop/snel maar raakt bij drukte tijdelijk
 // overbelast (HTTP 503). Dan valt geminiGenerate terug op flash (aparte capaciteit),
 // zodat de vertaling/normalisatie toch lukt i.p.v. terug te vallen op ruwe Engelse scrape.
-const GEMINI_MODELLEN = ['gemini-2.5-flash-lite', 'gemini-2.5-flash'];
+const GEMINI_MODELLEN = ['gemini-3.5-flash-lite', 'gemini-3.5-flash'];
 
 // Probeer elk model uit de keten met enkele pogingen + backoff. Geeft de body terug
 // bij HTTP 200, anders null (na alle modellen/pogingen).
@@ -109,7 +109,7 @@ if (preg_match('/tiktok\.com/i', $url)) {
         'contents'         => [['parts' => [['text' => $prompt]]]],
         'generationConfig' => ['temperature' => 0.2, 'maxOutputTokens' => 8192, 'responseMimeType' => 'application/json'],
     ]);
-    $apiUrl = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?key=' . GOOGLE_API_KEY;
+    $apiUrl = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=' . GOOGLE_API_KEY;
     $ch = curl_init($apiUrl);
     curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_POSTFIELDS => $payload, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 30, CURLOPT_HTTPHEADER => ['Content-Type: application/json']]);
     $resp = curl_exec($ch);
@@ -156,7 +156,7 @@ if (preg_match('/tiktok\.com/i', $url)) {
             'contents' => [['parts' => [['text' => $vraag]]]],
             'generationConfig' => ['temperature' => 0.1, 'maxOutputTokens' => 200, 'responseMimeType' => 'application/json'],
         ]);
-        $ch2 = curl_init('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?key=' . GOOGLE_API_KEY);
+        $ch2 = curl_init('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=' . GOOGLE_API_KEY);
         curl_setopt_array($ch2, [CURLOPT_POST => true, CURLOPT_POSTFIELDS => $macroPayload, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 15, CURLOPT_HTTPHEADER => ['Content-Type: application/json']]);
         $macroResp = curl_exec($ch2);
         curl_close($ch2);

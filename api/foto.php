@@ -76,7 +76,7 @@ $payload = json_encode([
 // terug op flash (aparte capaciteit). Elk model enkele pogingen met backoff.
 $antwoord = false;
 $httpCode = 0;
-foreach (['gemini-2.5-flash-lite', 'gemini-2.5-flash'] as $model) {
+foreach (['gemini-3.5-flash-lite', 'gemini-3.5-flash'] as $model) {
     $apiUrl = "https://generativelanguage.googleapis.com/v1beta/models/$model:generateContent?key=" . GOOGLE_API_KEY;
     for ($poging = 0; $poging < 2; $poging++) {
         $ch = curl_init($apiUrl);
