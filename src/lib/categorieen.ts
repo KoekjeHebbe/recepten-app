@@ -99,15 +99,16 @@ export const WINKELINDELING: { naam: string; keywords: string[] }[] = [
 ]
 
 const EXTRA_KEYWORDS: Record<string, string[]> = {
-  'Vlees': ['ham', 'boerenham', 'hamburger', 'salami', 'prosciutto', 'rund', 'rundvlees', 'kalfsvlees', 'merguez', 'gyros', 'kippendij', 'kipdij'],
-  'Vis & Zeevruchten': ['zalmfilet', 'visfilet', 'forelfilet', 'kabeljauwfilet', 'tonijnsteak', 'zalmsteak', 'sardien', 'ansjovisreepjes', 'ansjovisfilet'],
-  'Groenten & Fruit': ['sjalot', 'uitjes', 'uien', 'bleekselderij', 'spitskool', 'kool', 'rode kool', 'boontjes', 'sperziebonen', 'gember', 'lente ui', 'bosui', 'jalapeño', 'jalapeno', 'paksoi', 'taugé', 'bloemkoolrijst', 'tomaten', 'tomaatjes', 'kerstomaat', 'koolrabi', 'kers', 'tuinkers', 'waterkers', 'framboos', 'frambozen', 'bessen', 'mandarijn', 'sinaasappel', 'vijg', 'dadel', 'pomelo'],
-  'Zuivel': ['roomkaas', 'philadelphia', 'kwark', 'skyr', 'kookroom', 'parmigiano', 'reggiano', 'grana padano', 'eiwit', 'eidooier', 'burrata', 'manchego', 'cheddar'],
-  'Droge voeding': ['meel', 'amandelmeel', 'psyllium', 'psylliumvezels', 'bakpoeder', 'maizena', 'augurk', 'noedels', 'lasagne', 'broodkruim', 'chiazaad', 'sesamzaad', 'tomatenstukjes', 'knackebrod', 'knäckebröd', 'stevia', 'cannellini'],
-  'Kruiden & Specerijen': ['zout', 'zwarte peper', 'witte peper', 'peper en zout', 'zout en peper', 'uienpoeder', 'knoflookpoeder', 'gemberpoeder', 'kerriepoeder', 'currypoeder', 'chilivlokken', 'chilipoeder', 'gochugaru', 'kruiden', 'kruidenmix', 'gerookte paprika', 'paprikapoeder'],
-  'Sauzen & Condimenten': ['dijon', 'dijonmosterd', 'mayo', 'chipotle', 'salsa', 'dressing', 'pili-pili'],
-  'Olie & Azijn': ['witte wijnazijn', 'rode wijnazijn', 'rodewijnazijn'],
-  'Drank & Bouillon': ['bouillonblokje'],
+  'Vlees': ['ham', 'boerenham', 'hamburger', 'salami', 'prosciutto', 'rund', 'rundvlees', 'kalfsvlees', 'merguez', 'gyros', 'kippendij', 'kipdij', 'rosbief', 'ossenstaart', 'hertenragout', 'hertengebraad', 'reeragout', 'everzwijn', 'bacobreepjes', 'baconreepjes'],
+  'Vis & Zeevruchten': ['zalmfilet', 'visfilet', 'forelfilet', 'kabeljauwfilet', 'tonijnsteak', 'zalmsteak', 'sardien', 'ansjovisreepjes', 'ansjovisfilet', 'surimi', 'zeewolf', 'zeekraal', 'bonitovlokken'],
+  'Groenten & Fruit': ['sjalot', 'uitjes', 'uien', 'bleekselderij', 'spitskool', 'kool', 'rode kool', 'boontjes', 'sperziebonen', 'gember', 'lente ui', 'bosui', 'jalapeño', 'jalapeno', 'paksoi', 'taugé', 'bloemkoolrijst', 'tomaten', 'tomaatjes', 'kerstomaat', 'koolrabi', 'kers', 'tuinkers', 'waterkers', 'framboos', 'frambozen', 'bessen', 'mandarijn', 'sinaasappel', 'vijg', 'dadel', 'pomelo', 'witlof', 'sugar snaps', 'oesterzwam', 'portobello', 'paddenstoel', 'watermeloen', 'meloen', 'salade', 'saladeblaadjes', 'salade mix', 'winterpeen', 'kastanje'],
+  'Zuivel': ['roomkaas', 'philadelphia', 'philadelhia', 'kwark', 'skyr', 'kookroom', 'parmigiano', 'reggiano', 'grana padano', 'eiwit', 'eidooier', 'burrata', 'manchego', 'cheddar', 'cottagecheese', 'kefir'],
+  'Droge voeding': ['meel', 'amandelmeel', 'psyllium', 'psylliumvezels', 'bakpoeder', 'maizena', 'augurk', 'noedels', 'noodles', 'lasagne', 'pappardelle', 'broodkruim', 'chiazaad', 'sesamzaad', 'tomatenstukjes', 'knackebrod', 'knäckebröd', 'stevia', 'cannellini', 'erythritol', 'sukrin', 'dextrose', 'gist', 'baksoda', 'guar', 'schär mix', 'amandelen', 'cranberries', 'pruimen', 'kombu', 'nori', 'pappadum', 'tahin', 'maple syrup', 'ahornsiroop'],
+  'Kruiden & Specerijen': ['zout', 'zwarte peper', 'witte peper', 'peper en zout', 'zout en peper', 'uienpoeder', 'knoflookpoeder', 'gemberpoeder', 'kerriepoeder', 'currypoeder', 'chilivlokken', 'chilipoeder', 'gochugaru', 'kruiden', 'kruidenmix', 'gerookte paprika', 'paprikapoeder', 'foelie'],
+  'Sauzen & Condimenten': ['dijon', 'dijonmosterd', 'mayo', 'chipotle', 'salsa', 'dressing', 'pili-pili', 'gochujang', 'worcestersaus', 'hete saus', 'crispy chilli', 'wasabi', 'mirin', 'tzatziki'],
+  'Olie & Azijn': ['witte wijnazijn', 'rode wijnazijn', 'rodewijnazijn', 'neutrale olie', 'plantaardige olie', 'arachideolie', 'olie'],
+  'Drank & Bouillon': ['bouillonblokje', 'leffe'],
+  'Diepvries': ['endamame', 'edamame'],
 }
 for (const cat of WINKELINDELING) cat.keywords.push(...(EXTRA_KEYWORDS[cat.naam] ?? []))
 
