@@ -1,4 +1,5 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef, useLayoutEffect } from 'react'
+import type React from 'react'
 import type { ReactNode } from 'react'
 import { useNavigate, useParams, Link } from 'react-router-dom'
 import { Link2, Loader2, Camera, X, GripVertical, ChevronDown, ClipboardPaste, Upload } from 'lucide-react'
@@ -117,6 +118,18 @@ function DragHandle({ attributes, listeners }: HandleProps) {
       <GripVertical size={16} aria-hidden="true" />
     </button>
   )
+}
+
+// Tekstvak dat meegroeit met de inhoud, zodat een lange stap op gsm volledig zichtbaar is.
+function GroeiendTekstvak(props: React.TextareaHTMLAttributes<HTMLTextAreaElement>) {
+  const ref = useRef<HTMLTextAreaElement>(null)
+  useLayoutEffect(() => {
+    const el = ref.current
+    if (!el) return
+    el.style.height = 'auto'
+    el.style.height = `${el.scrollHeight + 2}px`
+  }, [props.value])
+  return <textarea ref={ref} {...props} />
 }
 
 function arrowStap(waarde: number | null): number {
@@ -944,15 +957,15 @@ export default function ReceptToevoegen() {
               {bereiding.map((stap, idx) => (
                 <Sorteerbaar key={stap._key} id={stap._key}>
                   {handle => (
-                    <div className="flex gap-2 items-start">
+                    <div className="flex gap-1.5 sm:gap-2 items-start">
                       <DragHandle {...handle} />
                       <span className="w-6 h-6 mt-2.5 flex-shrink-0 rounded-full bg-terracotta-600/10 text-terracotta-600 text-xs font-bold flex items-center justify-center">
                         {idx + 1}
                       </span>
-                      <textarea value={stap.tekst}
+                      <GroeiendTekstvak value={stap.tekst}
                         onChange={e => setBereiding(prev => prev.map(s => s._key === stap._key ? { ...s, tekst: e.target.value } : s))}
-                        placeholder={`Stap ${idx + 1}`} rows={2}
-                        className="flex-1 min-w-0 px-4 py-2.5 rounded-2xl border border-olive-700/10 bg-white text-sm text-olive-700 placeholder:text-olive-700/50 focus:outline-none focus:ring-2 focus:ring-terracotta-600/25 resize-none" />
+                        placeholder={`Stap ${idx + 1}`} rows={2} aria-label={`Stap ${idx + 1}`}
+                        className="flex-1 min-w-0 min-h-[8rem] sm:min-h-[4.5rem] px-3 sm:px-4 py-2.5 rounded-2xl border border-olive-700/10 bg-white text-[15px] sm:text-sm leading-relaxed text-olive-700 placeholder:text-olive-700/50 focus:outline-none focus:ring-2 focus:ring-terracotta-600/25 resize-y overflow-hidden" />
                       {bereiding.length > 1 && (
                         <button type="button" onClick={() => setBereiding(prev => prev.filter(s => s._key !== stap._key))}
                           aria-label={`Verwijder stap ${idx + 1}`}
