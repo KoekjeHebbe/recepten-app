@@ -32,7 +32,7 @@ export default defineConfig({
         runtimeCaching: [
           {
             // Recepten/cache-API: laatst bekende data offline beschikbaar
-            urlPattern: ({ url }) => url.origin === 'https://thenextprepisode.minglemurders.com',
+            urlPattern: ({ url }) => url.origin === 'https://recepten.dexl.be',
             handler: 'NetworkFirst',
             options: {
               cacheName: 'api-cache',

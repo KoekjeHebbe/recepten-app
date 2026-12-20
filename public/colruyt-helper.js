@@ -8,7 +8,7 @@
 (function () {
   'use strict'
 
-  var API = 'https://thenextprepisode.minglemurders.com/api/colruyt'
+  var API = 'https://recepten.dexl.be/api/colruyt'
   var ZOEK_URL = 'https://apip.colruyt.be/gateway/emec.colruyt.protected.bffsvc/cg/nl/api/product-search-prs'
   var BFF = 'https://apix.colruyt.be/gateway/emec.colruyt.bffsvc/cg'
   // Publieke sleutel die de Colruyt-website zelf meestuurt; overschrijfbaar als Colruyt hem wijzigt.

@@ -107,7 +107,7 @@ function macrosViaOpenFoodFacts(array $gtins): ?array {
         curl_setopt_array($ch, [
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_TIMEOUT        => 8,
-            CURLOPT_USERAGENT      => 'TheNextPrepisode-recepten/1.0 (thenextprepisode.minglemurders.com)',
+            CURLOPT_USERAGENT      => 'TheNextPrepisode-recepten/1.0 (recepten.dexl.be)',
         ]);
         $resp = curl_exec($ch);
         $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);

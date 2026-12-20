@@ -78,7 +78,7 @@ if (!file_exists($pad) && file_put_contents($pad, $webp) === false) {
 }
 
 $schema = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
-$host   = $_SERVER['HTTP_HOST'] ?? 'thenextprepisode.minglemurders.com';
+$host   = $_SERVER['HTTP_X_FORWARDED_HOST'] ?? $_SERVER['HTTP_HOST'] ?? 'recepten.dexl.be';
 json([
     'url'    => "$schema://$host" . UPLOAD_PAD . '/' . $naam,
     'breedte'=> $nb,

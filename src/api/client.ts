@@ -1,4 +1,4 @@
-const API_BASE = 'https://thenextprepisode.minglemurders.com/api'
+const API_BASE = 'https://recepten.dexl.be/api'
 
 function getToken(): string | null {
   return localStorage.getItem('recepten-token')
