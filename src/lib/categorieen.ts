@@ -1,5 +1,6 @@
-// Volgorde = looproute in onze Colruyt: alcohol, vlees, droge voeding, frisdrank,
-// chips en noten, ui en look, koelafdeling (groenten, fruit, zuivel), diepvries, conserven.
+// Volgorde = looproute in onze Colruyt: alcohol, vlees, droge voeding (ook bokalen),
+// frisdrank, chips en noten, ui, look en eieren, koelafdeling (groenten, fruit, vis,
+// zuivel), diepvries, conserven.
 export const WINKELINDELING: { naam: string; keywords: string[] }[] = [
   {
     naam: 'Wijn & Bier',
@@ -22,17 +23,6 @@ export const WINKELINDELING: { naam: string; keywords: string[] }[] = [
     ],
   },
   {
-    naam: 'Vis & Zeevruchten',
-    keywords: [
-      'forel', 'zalm', 'garnalen', 'gambas', 'shrimp', 'tonijn', 'ansjovis', 'inktvis',
-      'scampi', 'zeevruchten', 'vis', 'kabeljauw', 'tilapia', 'mosselen', 'oesters',
-      'kreeft', 'krab', 'zeebaars', 'makreel', 'haring', 'zalmfilet', 'visfilet',
-      'forelfilet', 'kabeljauwfilet', 'tonijnsteak', 'zalmsteak', 'sardien',
-      'ansjovisreepjes', 'ansjovisfilet', 'surimi', 'zeewolf', 'zeekraal',
-      'bonitovlokken',
-    ],
-  },
-  {
     naam: 'Droge voeding',
     keywords: [
       'pasta', 'spaghetti', 'tagliatelle', 'orzo', 'penne', 'rigatoni', 'fusilli',
@@ -44,8 +34,10 @@ export const WINKELINDELING: { naam: string; keywords: string[] }[] = [
       'chiazaad', 'sesamzaad', 'knackebrod', 'knäckebröd', 'stevia', 'erythritol',
       'sukrin', 'dextrose', 'gist', 'baksoda', 'guar', 'schär mix', 'cranberries',
       'pruimen', 'kombu', 'nori', 'pappadum', 'tahin', 'maple syrup', 'ahornsiroop',
-      'chocolade', 'pindakaas', 'pindasaus', 'boterham', 'boterwafel',
-      'maiswafel', 'maïswafel', 'maïsmeel', 'maismeel',
+      'chocolade', 'pindakaas', 'pindasaus', 'boterham', 'boterwafel', 'maiswafel',
+      'maïswafel', 'maïsmeel', 'maismeel', 'passata', 'tomaten passata', 'tomatenpuree',
+      'kapper', 'augurk', 'zilverui', 'gedroogde tomaten', 'gedroogde kerstomaten',
+      'geroosterde rode paprika',
     ],
   },
   {
@@ -58,8 +50,8 @@ export const WINKELINDELING: { naam: string; keywords: string[] }[] = [
       'saffraan', 'zout', 'zwarte peper', 'witte peper', 'peper en zout',
       'zout en peper', 'uienpoeder', 'knoflookpoeder', 'gemberpoeder', 'kerriepoeder',
       'currypoeder', 'chilivlokken', 'chilipoeder', 'gochugaru', 'kruiden', 'kruidenmix',
-      'gerookte paprika', 'foelie', 'jeneverbes',
-      'gemalen gember', 'venkelzaad', 'peper & zout', 'peperkorrel', 'pepervlokken', 'chiliflakes',
+      'gerookte paprika', 'foelie', 'jeneverbes', 'gemalen gember', 'venkelzaad',
+      'peper & zout', 'peperkorrel', 'pepervlokken', 'chiliflakes',
     ],
   },
   {
@@ -79,16 +71,14 @@ export const WINKELINDELING: { naam: string; keywords: string[] }[] = [
       'olijfolie', 'zonnebloemolie', 'kokosolie', 'sesamolie', 'koolzaadolie', 'ghee',
       'azijn', 'balsamico', 'appelazijn', 'rijstazijn', 'wijnazijn', 'sherryazijn',
       'witte wijnazijn', 'rode wijnazijn', 'rodewijnazijn', 'neutrale olie',
-      'plantaardige olie', 'arachideolie', 'olie',
-      'appelciderazijn',
+      'plantaardige olie', 'arachideolie', 'olie', 'appelciderazijn',
     ],
   },
   {
     naam: 'Bouillon',
     keywords: [
       'bouillon', 'kippenbouillon', 'groentebouillon', 'vleesbouillon', 'fond', 'stock',
-      'bouillonblokje',
-      'bouillo',
+      'bouillonblokje', 'bouillo',
     ],
   },
   {
@@ -106,9 +96,10 @@ export const WINKELINDELING: { naam: string; keywords: string[] }[] = [
     ],
   },
   {
-    naam: 'Ui & Look',
+    naam: 'Ui, Look & Eieren',
     keywords: [
-      'ajuin', 'ui', 'knoflook', 'rode ui', 'look', 'sjalot', 'uien',
+      'ajuin', 'ui', 'knoflook', 'rode ui', 'look', 'sjalot', 'uien', 'ei', 'eieren',
+      'eiwit', 'eidooier', 'eigeel',
     ],
   },
   {
@@ -119,9 +110,9 @@ export const WINKELINDELING: { naam: string; keywords: string[] }[] = [
       'patata', 'lente-ui', 'chilipeper', 'chili', 'peper', 'appel', 'peer', 'banaan',
       'aardbei', 'blauwe bes', 'mango', 'ananas', 'druif', 'granaatappel', 'venkel',
       'knolselder', 'pastinaak', 'biet', 'rode biet', 'zoete aardappel', 'butternut',
-      'pompoen', 'broccoli', 'bloemkool', 'spruitjes', 'asperge', 'artisjok',
-      'erwt', 'edamame', 'raap', 'radijs', 'komkommer', 'ijsbergsla', 'veldsla',
-      'witloof', 'uitjes', 'bleekselderij', 'spitskool', 'kool', 'rode kool', 'boontjes',
+      'pompoen', 'broccoli', 'bloemkool', 'spruitjes', 'asperge', 'artisjok', 'erwt',
+      'edamame', 'raap', 'radijs', 'komkommer', 'ijsbergsla', 'veldsla', 'witloof',
+      'uitjes', 'bleekselderij', 'spitskool', 'kool', 'rode kool', 'boontjes',
       'sperziebonen', 'gember', 'lente ui', 'bosui', 'jalapeño', 'jalapeno', 'paksoi',
       'taugé', 'bloemkoolrijst', 'tomaten', 'tomaatjes', 'kerstomaat', 'koolrabi',
       'kers', 'tuinkers', 'waterkers', 'framboos', 'frambozen', 'bessen', 'mandarijn',
@@ -129,21 +120,30 @@ export const WINKELINDELING: { naam: string; keywords: string[] }[] = [
       'portobello', 'paddenstoel', 'watermeloen', 'meloen', 'salade', 'saladeblaadjes',
       'salade mix', 'winterpeen', 'kastanje', 'peterselie', 'basilicum', 'munt',
       'koriander', 'bieslook', 'dille', 'snijbonen', 'snijboon', 'doperwt',
-      'mierikswortel', 'citroengras',
-      'spaghettipompoen', 'roerbakgroenten',
+      'mierikswortel', 'citroengras', 'spaghettipompoen', 'roerbakgroenten', 'olijven',
+    ],
+  },
+  {
+    naam: 'Vis & Zeevruchten',
+    keywords: [
+      'forel', 'zalm', 'garnalen', 'gambas', 'shrimp', 'tonijn', 'ansjovis', 'inktvis',
+      'scampi', 'zeevruchten', 'vis', 'kabeljauw', 'tilapia', 'mosselen', 'oesters',
+      'kreeft', 'krab', 'zeebaars', 'makreel', 'haring', 'zalmfilet', 'visfilet',
+      'forelfilet', 'kabeljauwfilet', 'tonijnsteak', 'zalmsteak', 'sardien',
+      'ansjovisreepjes', 'ansjovisfilet', 'surimi', 'zeewolf', 'zeekraal',
+      'bonitovlokken',
     ],
   },
   {
     naam: 'Zuivel',
     keywords: [
       'kaas', 'room', 'slagroom', 'boter', 'yoghurt', 'melk', 'hüttenkäse', 'mozzarella',
-      'halloumi', 'feta', 'parmezaan', 'pecorino', 'ei', 'eieren', 'mascarpone', 'crème',
+      'halloumi', 'feta', 'parmezaan', 'pecorino', 'mascarpone', 'crème',
       'creme fraiche', 'zure room', 'brie', 'camembert', 'ricotta', 'cottage cheese',
       'gouda', 'emmental', 'gruyère', 'roomkaas', 'philadelphia', 'philadelhia', 'kwark',
-      'skyr', 'kookroom', 'parmigiano', 'reggiano', 'grana padano', 'eiwit', 'eidooier',
-      'burrata', 'manchego', 'cheddar', 'cottagecheese', 'kefir', 'amandelmelk',
-      'sojamelk', 'havermelk',
-      'gorgonzola', 'chavroux', 'grana pada', 'parm.reg',
+      'skyr', 'kookroom', 'parmigiano', 'reggiano', 'grana padano', 'burrata',
+      'manchego', 'cheddar', 'cottagecheese', 'kefir', 'amandelmelk', 'sojamelk',
+      'havermelk', 'gorgonzola', 'chavroux', 'grana pada', 'parm.reg',
     ],
   },
   {
@@ -155,11 +155,10 @@ export const WINKELINDELING: { naam: string; keywords: string[] }[] = [
   {
     naam: 'Conserven',
     keywords: [
-      'passata', 'bonen', 'tomatenpuree', 'tomatenblokjes', 'olijven', 'kapper', 'blik',
-      'kikkererwt', 'kidneyboon', 'witte boon', 'zwarte boon', 'conserven', 'ingeblikt',
-      'augurk', 'tomatenstukjes', 'cannellini', 'kidneybonen', 'gepelde tomaten',
-      'zongedroogde tomaten', 'zilverui', 'kokosmelk', 'kokosroom',
-      'tomaten passata', 'gedroogde tomaten', 'gedroogde kerstomaten', 'geroosterde rode paprika', 'tonijnstuk', 'mais', 'maïs',
+      'bonen', 'tomatenblokjes', 'blik', 'kikkererwt', 'kidneyboon', 'witte boon',
+      'zwarte boon', 'conserven', 'ingeblikt', 'tomatenstukjes', 'cannellini',
+      'kidneybonen', 'gepelde tomaten', 'zongedroogde tomaten', 'kokosmelk', 'kokosroom',
+      'tonijnstuk', 'mais', 'maïs',
     ],
   },
   {
@@ -187,6 +186,7 @@ export function categoriseer(naam: string): string {
   // Verpakking bepaalt het rek: "tonijn in blik" ligt niet bij de vis.
   const volledig = naam.toLowerCase()
   if (/diepvries|bevroren/.test(volledig)) return 'Diepvries'
+  if (/kapper|augurk|passata|tomatenpuree/.test(volledig)) return 'Droge voeding'
   if (/(^|[^a-z])(blik|blikje|ingeblikt)([^a-z]|$)/.test(volledig)) return 'Conserven'
   if (KRUID.test(volledig)) {
     if (DROOG_KRUID.test(volledig)) return 'Kruiden & Specerijen'
@@ -199,7 +199,7 @@ export function categoriseer(naam: string): string {
     .replace(/fijngehakt|\(gehakt\)/g, ' ')
     .trim()
   // "gedroogd" is zwak: "Salie gedroogd" is een kruid, pas zonder beter trefwoord droge voeding.
-  if (/gedroogde? (kers)?tomaten/.test(lower)) return 'Conserven'
+  if (/gedroogde? (kers)?tomaten/.test(lower)) return 'Droge voeding'
   const zonderGedroogd = lower.replace(/gedroogde?/g, ' ')
   const beste = besteCategorie(zonderGedroogd)
   if (beste === 'Overig' && zonderGedroogd !== lower) return 'Droge voeding'
@@ -209,8 +209,9 @@ export function categoriseer(naam: string): string {
 // Een zelf gekozen categorie telt, behalve als die van voor de opsplitsing van
 // de rekken dateert (ui stond bij groenten, blik en noten bij droge voeding).
 const OPGESPLITST: Record<string, string[]> = {
-  'Groenten & Fruit': ['Ui & Look', 'Conserven'],
+  'Groenten & Fruit': ['Ui, Look & Eieren', 'Conserven'],
   'Droge voeding': ['Conserven', 'Chips & Noten'],
+  'Zuivel': ['Ui, Look & Eieren'],
 }
 export function categorieVan(naam: string, gekozen?: string): string {
   const auto = categoriseer(naam)
