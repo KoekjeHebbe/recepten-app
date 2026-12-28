@@ -38,6 +38,7 @@ export const WINKELINDELING: { naam: string; keywords: string[] }[] = [
       'maïswafel', 'maïsmeel', 'maismeel', 'passata', 'tomaten passata', 'tomatenpuree',
       'kapper', 'augurk', 'zilverui', 'gedroogde tomaten', 'gedroogde kerstomaten',
       'geroosterde rode paprika',
+      'kokosmelk', 'kokosroom',
     ],
   },
   {
@@ -157,7 +158,7 @@ export const WINKELINDELING: { naam: string; keywords: string[] }[] = [
     keywords: [
       'bonen', 'tomatenblokjes', 'blik', 'kikkererwt', 'kidneyboon', 'witte boon',
       'zwarte boon', 'conserven', 'ingeblikt', 'tomatenstukjes', 'cannellini',
-      'kidneybonen', 'gepelde tomaten', 'zongedroogde tomaten', 'kokosmelk', 'kokosroom',
+      'kidneybonen', 'gepelde tomaten', 'zongedroogde tomaten',
       'tonijnstuk', 'mais', 'maïs',
     ],
   },
@@ -186,7 +187,7 @@ export function categoriseer(naam: string): string {
   // Verpakking bepaalt het rek: "tonijn in blik" ligt niet bij de vis.
   const volledig = naam.toLowerCase()
   if (/diepvries|bevroren/.test(volledig)) return 'Diepvries'
-  if (/kapper|augurk|passata|tomatenpuree/.test(volledig)) return 'Droge voeding'
+  if (/kapper|augurk|passata|tomatenpuree|kokosmelk|kokosroom/.test(volledig)) return 'Droge voeding'
   if (/(^|[^a-z])(blik|blikje|ingeblikt)([^a-z]|$)/.test(volledig)) return 'Conserven'
   if (KRUID.test(volledig)) {
     if (DROOG_KRUID.test(volledig)) return 'Kruiden & Specerijen'
