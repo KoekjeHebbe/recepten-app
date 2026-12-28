@@ -24,7 +24,7 @@ import type { Recept, Ingredient, Onderdeel } from '../types'
 import { useRecepten, maakId } from '../store/aangepaste-recepten'
 import { useAuth } from '../store/auth'
 import { api } from '../api/client'
-import { CATEGORIE_NAMEN, categoriseer } from '../lib/categorieen'
+import { CATEGORIE_NAMEN, categorieVan, categoriseer } from '../lib/categorieen'
 import { EENHEID_GROEPEN, parseerOudeHoeveelheid } from '../lib/eenheden'
 import { comprimeerAfbeelding } from '../lib/afbeelding'
 import type { Eenheid } from '../lib/eenheden'
@@ -69,7 +69,7 @@ function bouwIngredientRijen(ingredienten: Ingredient[]): IngredientRij[] {
     rijen.push({
       ...ing,
       _key: nieuweKey(),
-      categorie: ing.categorie || categoriseer(ing.naam),
+      categorie: categorieVan(ing.naam, ing.categorie),
       _manuelleCategorie: !!ing.categorie,
     })
   }

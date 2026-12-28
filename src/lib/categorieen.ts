@@ -1,116 +1,172 @@
+// Volgorde = looproute in onze Colruyt: alcohol, vlees, droge voeding, frisdrank,
+// chips en noten, ui en look, koelafdeling (groenten, fruit, zuivel), diepvries, conserven.
 export const WINKELINDELING: { naam: string; keywords: string[] }[] = [
+  {
+    naam: 'Wijn & Bier',
+    keywords: [
+      'wijn', 'witte wijn', 'rode wijn', 'bier', 'leffe', 'sherry', 'porto', 'cognac',
+      'whisky', 'wodka', 'cava', 'prosecco', 'champagne', 'cider', 'jenever',
+    ],
+  },
   {
     naam: 'Vlees',
     keywords: [
       'gehakt', 'kip', 'lam', 'lamsvlees', 'varken', 'varkensvlees', 'spek', 'chorizo',
       'pancetta', 'worst', 'rib', 'ribben', 'shoarma', 'kebab', 'doner', 'filet',
       'kipfilet', 'steak', 'biefstuk', 'bacon', 'entrecote', 'tartaar', 'pulled',
-      'drumstick', 'dij', 'borst', 'kalfs', 'kalkoen', 'eend', 'konijn',
+      'drumstick', 'dij', 'borst', 'kalfs', 'kalkoen', 'eend', 'konijn', 'ham',
+      'boerenham', 'hamburger', 'salami', 'prosciutto', 'rund', 'rundvlees',
+      'kalfsvlees', 'merguez', 'gyros', 'kippendij', 'kipdij', 'rosbief', 'ossenstaart',
+      'hertenragout', 'hertengebraad', 'reeragout', 'everzwijn', 'bacobreepjes',
+      'baconreepjes',
     ],
   },
   {
     naam: 'Vis & Zeevruchten',
     keywords: [
-      'forel', 'zalm', 'garnalen', 'gambas', 'shrimp', 'tonijn', 'ansjovis',
-      'inktvis', 'scampi', 'zeevruchten', 'vis', 'kabeljauw', 'tilapia',
-      'mosselen', 'oesters', 'kreeft', 'krab', 'zeebaars', 'makreel', 'haring',
-    ],
-  },
-  {
-    naam: 'Groenten & Fruit',
-    keywords: [
-      'ajuin', 'ui', 'wortel', 'selder', 'knoflook', 'tomaat', 'paprika',
-      'courgette', 'aubergine', 'champignon', 'prei', 'spinazie', 'sla',
-      'rucola', 'citroen', 'limoen', 'avocado', 'aardappel', 'patata',
-      'lente-ui', 'rode ui', 'chilipeper', 'chili', 'peper', 'appel', 'peer',
-      'banaan', 'aardbei', 'blauwe bes', 'mango', 'ananas', 'druif',
-      'granaatappel', 'venkel', 'knolselder', 'pastinaak', 'biet', 'rode biet',
-      'zoete aardappel', 'butternut', 'pompoen', 'broccoli', 'bloemkool',
-      'spruitjes', 'asperge', 'artisjok', 'mais', 'erwt', 'edamame', 'raap',
-      'radijs', 'komkommer', 'ijsbergsla', 'veldsla', 'witloof', 'look',
-    ],
-  },
-  {
-    naam: 'Zuivel',
-    keywords: [
-      'kaas', 'room', 'slagroom', 'boter', 'yoghurt', 'melk', 'hüttenkäse',
-      'mozzarella', 'halloumi', 'feta', 'parmezaan', 'pecorino', 'ei', 'eieren',
-      'mascarpone', 'crème', 'creme fraiche', 'zure room', 'brie', 'camembert',
-      'ricotta', 'cottage cheese', 'gouda', 'emmental', 'gruyère',
+      'forel', 'zalm', 'garnalen', 'gambas', 'shrimp', 'tonijn', 'ansjovis', 'inktvis',
+      'scampi', 'zeevruchten', 'vis', 'kabeljauw', 'tilapia', 'mosselen', 'oesters',
+      'kreeft', 'krab', 'zeebaars', 'makreel', 'haring', 'zalmfilet', 'visfilet',
+      'forelfilet', 'kabeljauwfilet', 'tonijnsteak', 'zalmsteak', 'sardien',
+      'ansjovisreepjes', 'ansjovisfilet', 'surimi', 'zeewolf', 'zeekraal',
+      'bonitovlokken',
     ],
   },
   {
     naam: 'Droge voeding',
     keywords: [
       'pasta', 'spaghetti', 'tagliatelle', 'orzo', 'penne', 'rigatoni', 'fusilli',
-      'rijst', 'bloem', 'brood', 'pita', 'flatbread', 'passata', 'bonen',
-      'linzen', 'tomatenpuree', 'tomatenblokjes', 'polenta', 'couscous',
-      'noten', 'pijnboom', 'rozijn', 'olijven', 'kapper', 'harissa', 'blik',
-      'kikkererwt', 'kidneyboon', 'witte boon', 'zwarte boon', 'quinoa',
-      'bulgur', 'havermout', 'crackers', 'tortilla', 'wraps', 'panko',
-      'paneermeel', 'suiker', 'honing', 'siroop', 'jam', 'confituur',
-      'conserven', 'ingeblikt', 'gedroogd',
+      'rijst', 'bloem', 'brood', 'pita', 'flatbread', 'linzen', 'polenta', 'couscous',
+      'rozijn', 'harissa', 'quinoa', 'bulgur', 'havermout', 'crackers', 'tortilla',
+      'wraps', 'panko', 'paneermeel', 'suiker', 'honing', 'siroop', 'jam', 'confituur',
+      'gedroogd', 'meel', 'amandelmeel', 'psyllium', 'psylliumvezels', 'bakpoeder',
+      'maizena', 'noedels', 'noodles', 'lasagne', 'pappardelle', 'broodkruim',
+      'chiazaad', 'sesamzaad', 'knackebrod', 'knäckebröd', 'stevia', 'erythritol',
+      'sukrin', 'dextrose', 'gist', 'baksoda', 'guar', 'schär mix', 'cranberries',
+      'pruimen', 'kombu', 'nori', 'pappadum', 'tahin', 'maple syrup', 'ahornsiroop',
+      'chocolade', 'pindakaas', 'pindasaus', 'boterham', 'boterwafel',
+      'maiswafel', 'maïswafel', 'maïsmeel', 'maismeel',
     ],
   },
   {
     naam: 'Kruiden & Specerijen',
     keywords: [
-      'peterselie', 'basilicum', 'munt', 'koriander', 'tijm', 'rozemarijn',
-      'oregano', 'salie', 'bieslook', 'dille', 'laurier', 'dragon',
-      'kurkuma', 'paprikapoeder', 'komijn', 'korianderzaad', 'kardemom',
-      'kaneel', 'nootmuskaat', 'kruidnagel', 'piment', 'steranijs',
-      'ras el hanout', 'kerrie', 'curry', 'garam masala', 'cayenne',
-      'sumak', 'za\'atar', 'baharat', 'dukkah', 'berbere', 'saffraan',
+      'tijm', 'rozemarijn', 'oregano', 'salie', 'laurier', 'dragon', 'kurkuma',
+      'paprikapoeder', 'komijn', 'korianderzaad', 'kardemom', 'kaneel', 'nootmuskaat',
+      'kruidnagel', 'piment', 'steranijs', 'ras el hanout', 'kerrie', 'curry',
+      'garam masala', 'cayenne', 'sumak', 'za\'atar', 'baharat', 'dukkah', 'berbere',
+      'saffraan', 'zout', 'zwarte peper', 'witte peper', 'peper en zout',
+      'zout en peper', 'uienpoeder', 'knoflookpoeder', 'gemberpoeder', 'kerriepoeder',
+      'currypoeder', 'chilivlokken', 'chilipoeder', 'gochugaru', 'kruiden', 'kruidenmix',
+      'gerookte paprika', 'foelie', 'jeneverbes',
+      'gemalen gember', 'venkelzaad', 'peper & zout', 'peperkorrel', 'pepervlokken', 'chiliflakes',
     ],
   },
   {
     naam: 'Sauzen & Condimenten',
     keywords: [
-      'sojasaus', 'ketjap', 'oestersaus', 'vissaus', 'worcestershire',
-      'tabasco', 'sriracha', 'sambal', 'mosterd', 'mayonaise', 'ketchup',
-      'pesto', 'tapenade', 'hummus', 'tahini', 'miso', 'hoisin',
-      'teriyaki', 'barbecuesaus', 'sweet chili', 'chutney',
+      'sojasaus', 'ketjap', 'oestersaus', 'vissaus', 'worcestershire', 'tabasco',
+      'sriracha', 'sambal', 'mosterd', 'mayonaise', 'ketchup', 'pesto', 'tapenade',
+      'hummus', 'tahini', 'miso', 'hoisin', 'teriyaki', 'barbecuesaus', 'sweet chili',
+      'chutney', 'dijon', 'dijonmosterd', 'mayo', 'chipotle', 'salsa', 'dressing',
+      'pili-pili', 'gochujang', 'worcestersaus', 'hete saus', 'crispy chilli', 'wasabi',
+      'mirin', 'tzatziki',
     ],
   },
   {
     naam: 'Olie & Azijn',
     keywords: [
-      'olijfolie', 'zonnebloemolie', 'kokosolie', 'sesamolie', 'koolzaadolie',
-      'ghee', 'azijn', 'balsamico', 'appelazijn', 'rijstazijn',
-      'wijnazijn', 'sherryazijn',
+      'olijfolie', 'zonnebloemolie', 'kokosolie', 'sesamolie', 'koolzaadolie', 'ghee',
+      'azijn', 'balsamico', 'appelazijn', 'rijstazijn', 'wijnazijn', 'sherryazijn',
+      'witte wijnazijn', 'rode wijnazijn', 'rodewijnazijn', 'neutrale olie',
+      'plantaardige olie', 'arachideolie', 'olie',
+      'appelciderazijn',
     ],
   },
   {
-    naam: 'Drank & Bouillon',
+    naam: 'Bouillon',
     keywords: [
-      'wijn', 'witte wijn', 'rode wijn', 'bier', 'bouillon', 'kippenbouillon',
-      'groentebouillon', 'vleesbouillon', 'fond', 'stock', 'kokosmelk',
-      'kokosroom', 'amandelmelk', 'sojamelk', 'havermelk',
+      'bouillon', 'kippenbouillon', 'groentebouillon', 'vleesbouillon', 'fond', 'stock',
+      'bouillonblokje',
+      'bouillo',
+    ],
+  },
+  {
+    naam: 'Frisdrank & Water',
+    keywords: [
+      'frisdrank', 'cola', 'limonade', 'ice tea', 'tonic', 'bruiswater', 'spuitwater',
+      'mineraalwater', 'fruitsap', 'appelsap', 'sinaasappelsap', 'tomatensap',
+    ],
+  },
+  {
+    naam: 'Chips & Noten',
+    keywords: [
+      'noten', 'pijnboom', 'amandelen', 'walnoot', 'hazelnoot', 'cashew', 'pistache',
+      'pecan', 'pinda', 'zonnebloempit', 'pompoenpit', 'chips', 'nacho', 'popcorn',
+    ],
+  },
+  {
+    naam: 'Ui & Look',
+    keywords: [
+      'ajuin', 'ui', 'knoflook', 'rode ui', 'look', 'sjalot', 'uien',
+    ],
+  },
+  {
+    naam: 'Groenten & Fruit',
+    keywords: [
+      'wortel', 'selder', 'tomaat', 'paprika', 'courgette', 'aubergine', 'champignon',
+      'prei', 'spinazie', 'sla', 'rucola', 'citroen', 'limoen', 'avocado', 'aardappel',
+      'patata', 'lente-ui', 'chilipeper', 'chili', 'peper', 'appel', 'peer', 'banaan',
+      'aardbei', 'blauwe bes', 'mango', 'ananas', 'druif', 'granaatappel', 'venkel',
+      'knolselder', 'pastinaak', 'biet', 'rode biet', 'zoete aardappel', 'butternut',
+      'pompoen', 'broccoli', 'bloemkool', 'spruitjes', 'asperge', 'artisjok',
+      'erwt', 'edamame', 'raap', 'radijs', 'komkommer', 'ijsbergsla', 'veldsla',
+      'witloof', 'uitjes', 'bleekselderij', 'spitskool', 'kool', 'rode kool', 'boontjes',
+      'sperziebonen', 'gember', 'lente ui', 'bosui', 'jalapeño', 'jalapeno', 'paksoi',
+      'taugé', 'bloemkoolrijst', 'tomaten', 'tomaatjes', 'kerstomaat', 'koolrabi',
+      'kers', 'tuinkers', 'waterkers', 'framboos', 'frambozen', 'bessen', 'mandarijn',
+      'sinaasappel', 'vijg', 'dadel', 'pomelo', 'witlof', 'sugar snaps', 'oesterzwam',
+      'portobello', 'paddenstoel', 'watermeloen', 'meloen', 'salade', 'saladeblaadjes',
+      'salade mix', 'winterpeen', 'kastanje', 'peterselie', 'basilicum', 'munt',
+      'koriander', 'bieslook', 'dille', 'snijbonen', 'snijboon', 'doperwt',
+      'mierikswortel', 'citroengras',
+      'spaghettipompoen', 'roerbakgroenten',
+    ],
+  },
+  {
+    naam: 'Zuivel',
+    keywords: [
+      'kaas', 'room', 'slagroom', 'boter', 'yoghurt', 'melk', 'hüttenkäse', 'mozzarella',
+      'halloumi', 'feta', 'parmezaan', 'pecorino', 'ei', 'eieren', 'mascarpone', 'crème',
+      'creme fraiche', 'zure room', 'brie', 'camembert', 'ricotta', 'cottage cheese',
+      'gouda', 'emmental', 'gruyère', 'roomkaas', 'philadelphia', 'philadelhia', 'kwark',
+      'skyr', 'kookroom', 'parmigiano', 'reggiano', 'grana padano', 'eiwit', 'eidooier',
+      'burrata', 'manchego', 'cheddar', 'cottagecheese', 'kefir', 'amandelmelk',
+      'sojamelk', 'havermelk',
+      'gorgonzola', 'chavroux', 'grana pada', 'parm.reg',
     ],
   },
   {
     naam: 'Diepvries',
-    keywords: ['diepvries', 'bevroren', 'frozen'],
+    keywords: [
+      'diepvries', 'bevroren', 'frozen', 'endamame', 'edamame',
+    ],
+  },
+  {
+    naam: 'Conserven',
+    keywords: [
+      'passata', 'bonen', 'tomatenpuree', 'tomatenblokjes', 'olijven', 'kapper', 'blik',
+      'kikkererwt', 'kidneyboon', 'witte boon', 'zwarte boon', 'conserven', 'ingeblikt',
+      'augurk', 'tomatenstukjes', 'cannellini', 'kidneybonen', 'gepelde tomaten',
+      'zongedroogde tomaten', 'zilverui', 'kokosmelk', 'kokosroom',
+      'tomaten passata', 'gedroogde tomaten', 'gedroogde kerstomaten', 'geroosterde rode paprika', 'tonijnstuk', 'mais', 'maïs',
+    ],
   },
   {
     naam: 'Kuisproducten',
     keywords: [],
   },
 ]
-
-const EXTRA_KEYWORDS: Record<string, string[]> = {
-  'Vlees': ['ham', 'boerenham', 'hamburger', 'salami', 'prosciutto', 'rund', 'rundvlees', 'kalfsvlees', 'merguez', 'gyros', 'kippendij', 'kipdij', 'rosbief', 'ossenstaart', 'hertenragout', 'hertengebraad', 'reeragout', 'everzwijn', 'bacobreepjes', 'baconreepjes'],
-  'Vis & Zeevruchten': ['zalmfilet', 'visfilet', 'forelfilet', 'kabeljauwfilet', 'tonijnsteak', 'zalmsteak', 'sardien', 'ansjovisreepjes', 'ansjovisfilet', 'surimi', 'zeewolf', 'zeekraal', 'bonitovlokken'],
-  'Groenten & Fruit': ['sjalot', 'uitjes', 'uien', 'bleekselderij', 'spitskool', 'kool', 'rode kool', 'boontjes', 'sperziebonen', 'gember', 'lente ui', 'bosui', 'jalapeño', 'jalapeno', 'paksoi', 'taugé', 'bloemkoolrijst', 'tomaten', 'tomaatjes', 'kerstomaat', 'koolrabi', 'kers', 'tuinkers', 'waterkers', 'framboos', 'frambozen', 'bessen', 'mandarijn', 'sinaasappel', 'vijg', 'dadel', 'pomelo', 'witlof', 'sugar snaps', 'oesterzwam', 'portobello', 'paddenstoel', 'watermeloen', 'meloen', 'salade', 'saladeblaadjes', 'salade mix', 'winterpeen', 'kastanje'],
-  'Zuivel': ['roomkaas', 'philadelphia', 'philadelhia', 'kwark', 'skyr', 'kookroom', 'parmigiano', 'reggiano', 'grana padano', 'eiwit', 'eidooier', 'burrata', 'manchego', 'cheddar', 'cottagecheese', 'kefir'],
-  'Droge voeding': ['meel', 'amandelmeel', 'psyllium', 'psylliumvezels', 'bakpoeder', 'maizena', 'augurk', 'noedels', 'noodles', 'lasagne', 'pappardelle', 'broodkruim', 'chiazaad', 'sesamzaad', 'tomatenstukjes', 'knackebrod', 'knäckebröd', 'stevia', 'cannellini', 'erythritol', 'sukrin', 'dextrose', 'gist', 'baksoda', 'guar', 'schär mix', 'amandelen', 'cranberries', 'pruimen', 'kombu', 'nori', 'pappadum', 'tahin', 'maple syrup', 'ahornsiroop'],
-  'Kruiden & Specerijen': ['zout', 'zwarte peper', 'witte peper', 'peper en zout', 'zout en peper', 'uienpoeder', 'knoflookpoeder', 'gemberpoeder', 'kerriepoeder', 'currypoeder', 'chilivlokken', 'chilipoeder', 'gochugaru', 'kruiden', 'kruidenmix', 'gerookte paprika', 'paprikapoeder', 'foelie'],
-  'Sauzen & Condimenten': ['dijon', 'dijonmosterd', 'mayo', 'chipotle', 'salsa', 'dressing', 'pili-pili', 'gochujang', 'worcestersaus', 'hete saus', 'crispy chilli', 'wasabi', 'mirin', 'tzatziki'],
-  'Olie & Azijn': ['witte wijnazijn', 'rode wijnazijn', 'rodewijnazijn', 'neutrale olie', 'plantaardige olie', 'arachideolie', 'olie'],
-  'Drank & Bouillon': ['bouillonblokje', 'leffe'],
-  'Diepvries': ['endamame', 'edamame'],
-}
-for (const cat of WINKELINDELING) cat.keywords.push(...(EXTRA_KEYWORDS[cat.naam] ?? []))
 
 export const CATEGORIE_NAMEN = WINKELINDELING.map(c => c.naam).concat(['Overig'])
 
@@ -123,18 +179,43 @@ function komtVoor(tekst: string, kw: string): boolean {
   return new RegExp(`(^|[^a-zà-ÿ])${esc}|${esc}($|[^a-zà-ÿ])`).test(tekst)
 }
 
+// Verse kruiden liggen bij de groenten, gedroogde bij de droge voeding.
+const KRUID = /peterselie|basilicum|munt|koriander|bieslook|dille|tijm|rozemarijn|salie|oregano|dragon|laurier/
+const DROOG_KRUID = /gedroogd|gemalen|poeder|zaad|kruidenmix/
+
 export function categoriseer(naam: string): string {
+  // Verpakking bepaalt het rek: "tonijn in blik" ligt niet bij de vis.
+  const volledig = naam.toLowerCase()
+  if (/diepvries|bevroren/.test(volledig)) return 'Diepvries'
+  if (/(^|[^a-z])(blik|blikje|ingeblikt)([^a-z]|$)/.test(volledig)) return 'Conserven'
+  if (KRUID.test(volledig)) {
+    if (DROOG_KRUID.test(volledig)) return 'Kruiden & Specerijen'
+    if (/(^|[^a-z])verse?([^a-z]|$)/.test(volledig)) return 'Groenten & Fruit'
+  }
   // Bereidingswijze telt niet mee: "ui, gehakt" en "gehakte peterselie" zijn geen vlees.
   const lower = naam.toLowerCase()
     .split(',')[0]
     .replace(/(^|\s)(fijn)?gehakte(\s|$)/g, ' ')
-    .replace(/fijngehakt/g, ' ')
+    .replace(/fijngehakt|\(gehakt\)/g, ' ')
     .trim()
   // "gedroogd" is zwak: "Salie gedroogd" is een kruid, pas zonder beter trefwoord droge voeding.
+  if (/gedroogde? (kers)?tomaten/.test(lower)) return 'Conserven'
   const zonderGedroogd = lower.replace(/gedroogde?/g, ' ')
   const beste = besteCategorie(zonderGedroogd)
   if (beste === 'Overig' && zonderGedroogd !== lower) return 'Droge voeding'
   return beste
+}
+
+// Een zelf gekozen categorie telt, behalve als die van voor de opsplitsing van
+// de rekken dateert (ui stond bij groenten, blik en noten bij droge voeding).
+const OPGESPLITST: Record<string, string[]> = {
+  'Groenten & Fruit': ['Ui & Look', 'Conserven'],
+  'Droge voeding': ['Conserven', 'Chips & Noten'],
+}
+export function categorieVan(naam: string, gekozen?: string): string {
+  const auto = categoriseer(naam)
+  if (!gekozen || !CATEGORIE_NAMEN.includes(gekozen)) return auto
+  return OPGESPLITST[gekozen]?.includes(auto) ? auto : gekozen
 }
 
 // Het langste (meest specifieke) trefwoord wint: "kippenbouillon" is bouillon,

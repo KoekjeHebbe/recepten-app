@@ -21,7 +21,7 @@ import type { Recept, Ingredient, WeekmenuItem } from '../types'
 import { DAGEN } from '../types'
 import { useWeekMenu } from '../store/weekmenu'
 import { useRecepten } from '../store/aangepaste-recepten'
-import { CATEGORIE_NAMEN, categoriseer } from '../lib/categorieen'
+import { CATEGORIE_NAMEN, categorieVan } from '../lib/categorieen'
 import { formateerHoeveelheid, NAAR_CANONICAL } from '../lib/eenheden'
 import type { Eenheid } from '../lib/eenheden'
 import PageHeader from '../components/PageHeader'
@@ -55,7 +55,7 @@ function voegToe(map: Map<string, GegroepeerdeIngredient>, ing: Ingredient, fact
       naam: ing.naam,
       hoeveelheden: [],
       voorraadkast: ing.voorraadkast,
-      categorie: ing.categorie || categoriseer(ing.naam),
+      categorie: categorieVan(ing.naam, ing.categorie),
       _perEenheid: new Map(),
     }
     map.set(sleutel, bestaand)
